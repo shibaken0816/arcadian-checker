@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アルカディアン・チェックシート</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #eee;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      margin-bottom: 30px;
+      font-size: 1.5rem;
+    }
+    .columns {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .column-left {
+      max-width: 280px;
+    }
+    .group-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    }
+    .question {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .question-text {
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .option {
+      flex: 1;
+      min-width: 80px;
+    }
+    .option input {
+      display: none;
+    }
+    .option label {
+      display: block;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option label:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .option input:checked + label {
+      background: rgba(255, 215, 0, 0.3);
+      border-color: #ffd700;
+      color: #ffd700;
+      font-weight: bold;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-top: 8px;
+    }
+    .result {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #2d2d44 0%, #1f1f35 100%);
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid #ffd700;
+      text-align: center;
+      flex-grow: 1;
+    }
+    .result-title {
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+    .result-answer {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      min-height: 2rem;
+    }
+    .result-detail {
+      margin-top: 8px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      text-align: center;
+    }
+    .incomplete {
+      color: #888;
+      font-size: 0.95rem;
+      font-weight: normal;
+    }
+    .clear-btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      color: #ccc;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .clear-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+      color: #fff;
+    }
+    @media (max-width: 700px) {
+      .columns {
+        flex-direction: column;
+      }
+      .column-left {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 アルカディアン・チェックシート</h1>
+
+    <div class="columns">
+      <!-- 左カラム: X/十字 -->
+      <div class="column column-left">
+        <div class="group-title">組の安置</div>
+
+        <div class="question">
+          <div class="question-text">1. X/十字</div>
+          <div class="options">
+            <div class="option">
+              <input type="radio" name="q0" id="q0_cross" value="cross">
+              <label for="q0_cross">十字から</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q0" id="q0_x" value="x">
+              <label for="q0_x">X字から</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-title">▼ 組の安置 ▼</div>
+          <div class="result-answer" id="result-group">
+            <span class="incomplete">選択してください</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右カラム: 空間断裂 -->
+      <div class="column">
+        <div class="group-title">空間断裂の安置</div>
+
+        <div class="question">
+          <div class="question-text">1. 安置は12/34どちらでしたか？</div>
+          <div class="options">
+            <div class="option">
+              <input type="radio" name="q1" id="q1_12" value="12">
+              <label for="q1_12">12</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q1" id="q1_34" value="34">
+              <label for="q1_34">34</label>
+            </div>
+          </div>
+          <div class="hint">12: 北は縦扇/南は横扇<br>34: 北は横扇/南は縦扇</div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">2. 北/南、どちらの分身がつれていかれました？</div>
+          <div class="options">
+            <div class="option">
+              <input type="radio" name="q2" id="q2_north" value="north">
+              <label for="q2_north">北</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q2" id="q2_south" value="south">
+              <label for="q2_south">南</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">3. 真ん中の分身が移動した島はどっちですか？</div>
+          <div class="options">
+            <div class="option">
+              <input type="radio" name="q3" id="q3_west" value="west">
+              <label for="q3_west">西</label>
+            </div>
+            <div class="option">
+              <input type="radio" name="q3" id="q3_east" value="east">
+              <label for="q3_east">東</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-title">▼ 空間断裂の安置 ▼</div>
+          <div class="result-answer" id="result-rift">
+            <span class="incomplete">すべての項目を選択してください</span>
+          </div>
+          <div class="result-detail" id="detail-rift"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- クリアボタン -->
+    <button class="clear-btn" onclick="clearAll()">🔄 すべてクリア</button>
+  </div>
+
+  <script>
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', updateResult);
+    });
+
+    function getSelected(name) {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      return selected ? selected.value : null;
+    }
+
+    function clearAll() {
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.checked = false;
+      });
+      updateResult();
+    }
+
+    function updateResult() {
+      const q0 = getSelected('q0'); // X/十字
+      const q1 = getSelected('q1'); // 12/34
+      const q2 = getSelected('q2'); // 北/南つれていかれ
+      const q3 = getSelected('q3'); // 真ん中の分身が移動した島
+
+      const resultGroupEl = document.getElementById('result-group');
+      const resultRiftEl = document.getElementById('result-rift');
+      const detailRiftEl = document.getElementById('detail-rift');
+
+      // 組の安置
+      if (!q0) {
+        resultGroupEl.innerHTML = '<span class="incomplete">選択してください</span>';
+      } else if (q0 === 'cross') {
+        resultGroupEl.innerHTML = 'MT組：A→1<br>ST組：D→4';
+      } else {
+        resultGroupEl.innerHTML = 'MT組：1→A<br>ST組：4→D';
+      }
+
+      // 空間断裂の安置
+      if (!q1 || !q2 || !q3) {
+        resultRiftEl.innerHTML = '<span class="incomplete">すべての項目を選択してください</span>';
+        detailRiftEl.innerHTML = '';
+        return;
+      }
+
+      // 島の決定（移動した島の逆が安置）
+      const island = q3 === 'east' ? '西' : '東';
+
+      // 1回目の方向
+      let direction1;
+      if (q1 === '12') {
+        // 12安置: 北連れていかれ→たて、南連れていかれ→よこ
+        direction1 = q2 === 'north' ? '南北（たて）' : '東西（よこ）';
+      } else {
+        // 34安置: 北連れていかれ→よこ、南連れていかれ→たて
+        direction1 = q2 === 'north' ? '東西（よこ）' : '南北（たて）';
+      }
+
+      // 2回目の方向（1回目の逆）
+      const direction2 = direction1.includes('南北') ? '東西（よこ）' : '南北（たて）';
+
+      resultRiftEl.textContent = `1回目：${island}の島・${direction1}`;
+      detailRiftEl.textContent = `2回目：${direction2}`;
+    }
+  </script>
+</body>
+</html>
